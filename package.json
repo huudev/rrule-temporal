@@ -18,7 +18,7 @@
     }
   },
   "scripts": {
-    "build": "rm -rf dist && tsup",
+    "build": "npx rimraf dist && tsup",
     "test": "jest --coverage=false",
     "coverage": "jest",
     "format": "./node_modules/.bin/prettier --write 'src/**/*.ts'",
@@ -57,6 +57,6 @@
     "typescript": "^5.8.3"
   },
   "dependencies": {
-    "@js-temporal/polyfill": "^0.5.1"
+    "@js-temporal/polyfill": "github:huudev/temporal-polyfill#vietnamese"
   }
 }

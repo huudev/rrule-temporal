@@ -1568,7 +1568,7 @@ export class RRuleTemporal {
    */
   all(iterator?: RRuleTemporalIterator): Temporal.ZonedDateTime[] {
     // RSCALE non-Gregorian engines (Chinese, Hebrew, Indian) for YEARLY/MONTHLY/WEEKLY
-    if (this.opts.rscale && ['CHINESE', 'HEBREW', 'INDIAN'].includes(this.opts.rscale)) {
+    if (this.opts.rscale && ['CHINESE', 'VIETNAMESE', 'HEBREW', 'INDIAN'].includes(this.opts.rscale)) {
       if (
         ['YEARLY', 'MONTHLY', 'WEEKLY'].includes(this.opts.freq) ||
         !!this.opts.byYearDay ||
@@ -2511,6 +2511,7 @@ export class RRuleTemporal {
     const map: Record<string, string> = {
       GREGORIAN: 'gregory',
       CHINESE: 'chinese',
+      VIETNAMESE: 'vietnamese',
       HEBREW: 'hebrew',
       INDIAN: 'indian',
     };
