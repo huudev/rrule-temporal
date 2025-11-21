@@ -1,4 +1,4 @@
-# rrule-temporal
+# RRule Temporal
 
 The first and only fully compliant Recurrence rule ([RFC-5545](https://www.rfc-editor.org/rfc/rfc5545.html)) processing JS/TS library built on the Temporal API, now with support for [RFC-7529](https://www.rfc-editor.org/rfc/rfc7529.html) (RSCALE / SKIP) for non-Gregorian calendars.
 The library accepts the familiar `RRULE` format and returns
@@ -6,7 +6,7 @@ The library accepts the familiar `RRULE` format and returns
 
 See the [demo site](https://ggaabe.github.io/rrule-temporal/) for an interactive playground.
 
-> This library was created to advance the rrule library to use Temporal, and to provide a more modern API, as the original rrule.js library is [not maintained anymore](https://github.com/jkbrzt/rrule/issues/615) and based on Date. Its maintainers suggested a new library based on Temporal instead of Date should be created:
+> RRule-temporal was created to advance the JS RRule ecosystem to use Temporal instead of Date, and to properly support cross-timezone and calendar aware recurrence rules, as per the suggestion of rrule.js contributors.
 >https://github.com/jkbrzt/rrule/issues/450#issuecomment-1055853095
 
 ## Installation
@@ -34,6 +34,26 @@ rule.all().forEach(dt => console.log(dt.toString()));
 // Only the first 10 events
 const firstTen = rule.all((_, i) => i < 10);
 ```
+
+## Separating DTSTART and RRULE
+
+Per RFC 5545, DTSTART and RRULE are separate properties. You can provide them separately:
+
+```typescript
+import { Temporal } from "@js-temporal/polyfill";
+
+const rule = new RRuleTemporal({
+  rruleString: 'FREQ=DAILY;COUNT=5',
+  dtstart: Temporal.ZonedDateTime.from('2025-01-01T09:00:00[UTC]')
+});
+
+const occurrences = rule.all();
+```
+
+This is useful when:
+- Parsing iCalendar files where DTSTART and RRULE are on different lines
+- Storing recurrence patterns separately from start dates in databases
+- Building rules programmatically from user input
 
 ## Creating a rule with options
 
@@ -150,6 +170,7 @@ toText(weekly, "es");
 | ar | Arabic |
 | he | Hebrew |
 | zh | Mandarin |
+| de | German |
 
 **NOTE:** At build time you can reduce bundle size by
 defining the `TOTEXT_LANGS` environment variable (read from `process.env`),
