@@ -1,12 +1,12 @@
 import {Temporal} from '@js-temporal/polyfill';
 
 // Allowed frequency values
-type Freq = 'YEARLY' | 'MONTHLY' | 'WEEKLY' | 'DAILY' | 'HOURLY' | 'MINUTELY' | 'SECONDLY';
+export type Freq = 'YEARLY' | 'MONTHLY' | 'WEEKLY' | 'DAILY' | 'HOURLY' | 'MINUTELY' | 'SECONDLY';
 
 /**
  * Shared options for all rule constructors.
  */
-interface BaseOpts {
+export interface BaseOpts {
   /** Time zone identifier as defined in RFC&nbsp;5545 §3.2.19. */
   tzid?: string;
   /** Safety cap when generating occurrences. */
@@ -23,7 +23,7 @@ interface BaseOpts {
  * Manual rule definition following the recurrence rule parts defined in
  * RFC 5545 §3.3.10.
  */
-interface ManualOpts extends BaseOpts {
+export interface ManualOpts extends BaseOpts {
   /** FREQ: recurrence frequency */
   freq: Freq;
   /** INTERVAL between each occurrence of {@link freq} */
@@ -60,7 +60,7 @@ interface ManualOpts extends BaseOpts {
   dtstart: Temporal.ZonedDateTime;
 }
 
-interface IcsOpts extends BaseOpts {
+export interface IcsOpts extends BaseOpts {
   rruleString: string; // full "DTSTART...\nRRULE..." snippet or bare RRULE/FREQ pattern
   dtstart?: Temporal.ZonedDateTime; // optional separate DTSTART when rruleString lacks one
   /** COUNT: total number of occurrences, used when missing from rruleString */
@@ -71,7 +71,7 @@ interface IcsOpts extends BaseOpts {
 
 export type RRuleOptions = ManualOpts | IcsOpts;
 
-function isIcsOpts(opts: RRuleOptions): opts is IcsOpts {
+export function isIcsOpts(opts: RRuleOptions): opts is IcsOpts {
   return typeof (opts as IcsOpts).rruleString === 'string';
 }
 
